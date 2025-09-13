@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Control de Inventario - Prototipos</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1><i class="fas fa-warehouse"></i> Sistema de Control de Inventario</h1>
+            <p>Prototipos de Interfaz de Usuario</p>
+        </header>
+
+        <nav class="tab-navigation">
+            <button class="tab-btn active" data-tab="rf01">
+                <i class="fas fa-chart-line"></i>
+                RF01 - Inventario Tiempo Real
+            </button>
+            <button class="tab-btn" data-tab="rf03">
+                <i class="fas fa-chart-bar"></i>
+                RF03 - Análisis y Pronósticos
+            </button>
+            <button class="tab-btn" data-tab="rf05">
+                <i class="fas fa-bell"></i>
+                RF05 - Alertas y Notificaciones
+            </button>
+        </nav>
+
+        <!-- Pestaña RF01: Gestión de Inventario en Tiempo Real -->
+        <div id="rf01" class="tab-content active">
+            <div class="tab-header">
+                <h2><i class="fas fa-chart-line"></i> Gestión de Inventario en Tiempo Real</h2>
+                <p>Actualización automática del inventario en tiempo real con cada transacción y visibilidad del estado en todas las ubicaciones.</p>
+            </div>
+
+            <div class="dashboard-grid">
+                <!-- Resumen General -->
+                <div class="card summary-card">
+                    <h3><i class="fas fa-tachometer-alt"></i> Resumen General</h3>
+                    <div class="summary-stats">
+                        <div class="stat-item" data-tooltip="Total de productos únicos en el inventario">
+                            <span class="stat-number">1,247</span>
+                            <span class="stat-label">Productos</span>
+                        </div>
+                        <div class="stat-item" data-tooltip="Valor total del inventario actual">
+                            <span class="stat-number">$2.4M</span>
+                            <span class="stat-label">Valor Total</span>
+                        </div>
+                        <div class="stat-item" data-tooltip="Productos con stock bajo (menos de 10 unidades)">
+                            <span class="stat-number">23</span>
+                            <span class="stat-label">Stock Bajo</span>
+                        </div>
+                        <div class="stat-item" data-tooltip="Productos agotados que requieren reposición">
+                            <span class="stat-number">5</span>
+                            <span class="stat-label">Agotados</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Gráfica de Movimiento de Inventario -->
+                <div class="card chart-card">
+                    <h3><i class="fas fa-chart-area"></i> Movimiento de Inventario (Últimos 30 días)</h3>
+                    <div class="chart-container">
+                        <canvas id="inventoryMovementChart" data-tooltip="Muestra las entradas y salidas de inventario en tiempo real durante el último mes"></canvas>
+                    </div>
+                </div>
+
+                <!-- Tabla de Productos en Tiempo Real -->
+                <div class="card table-card">
+                    <h3><i class="fas fa-boxes"></i> Estado de Productos en Tiempo Real</h3>
+                    <div class="table-container">
+                        <table id="inventoryTable">
+                            <thead>
+                                <tr>
+                                    <th data-tooltip="Identificador único del producto">ID</th>
+                                    <th data-tooltip="Nombre del producto">Producto</th>
+                                    <th data-tooltip="Cantidad actual en stock">Stock Actual</th>
+                                    <th data-tooltip="Stock mínimo requerido">Stock Mínimo</th>
+                                    <th data-tooltip="Estado del producto basado en stock">Estado</th>
+                                    <th data-tooltip="Última actualización del inventario">Última Actualización</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>P001</td>
+                                    <td>Laptop Dell XPS 13</td>
+                                    <td>15</td>
+                                    <td>5</td>
+                                    <td><span class="status-badge normal">Normal</span></td>
+                                    <td>Hace 2 min</td>
+                                </tr>
+                                <tr>
+                                    <td>P002</td>
+                                    <td>Mouse Logitech MX3</td>
+                                    <td>3</td>
+                                    <td>10</td>
+                                    <td><span class="status-badge low">Stock Bajo</span></td>
+                                    <td>Hace 1 min</td>
+                                </tr>
+                                <tr>
+                                    <td>P003</td>
+                                    <td>Teclado Mecánico</td>
+                                    <td>0</td>
+                                    <td>8</td>
+                                    <td><span class="status-badge out">Agotado</span></td>
+                                    <td>Hace 30 seg</td>
+                                </tr>
+                                <tr>
+                                    <td>P004</td>
+                                    <td>Monitor 4K 27"</td>
+                                    <td>25</td>
+                                    <td>3</td>
+                                    <td><span class="status-badge normal">Normal</span></td>
+                                    <td>Hace 3 min</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Gráfica de Distribución por Ubicaciones -->
+                <div class="card chart-card">
+                    <h3><i class="fas fa-map-marker-alt"></i> Distribución por Ubicaciones</h3>
+                    <div class="chart-container">
+                        <canvas id="locationChart" data-tooltip="Muestra la distribución del inventario en diferentes ubicaciones físicas"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Pestaña RF03: Análisis y Pronósticos de Demanda -->
+        <div id="rf03" class="tab-content">
+            <div class="tab-header">
+                <h2><i class="fas fa-chart-bar"></i> Análisis y Pronósticos de Demanda</h2>
+                <p>Análisis predictivos y pronósticos basados en históricos, tendencias y estacionalidad para optimizar stock y planificación.</p>
+            </div>
+
+            <div class="dashboard-grid">
+                <!-- Métricas de Pronóstico -->
+                <div class="card summary-card">
+                    <h3><i class="fas fa-calculator"></i> Métricas de Pronóstico</h3>
+                    <div class="summary-stats">
+                        <div class="stat-item" data-tooltip="Precisión promedio de los pronósticos en los últimos 3 meses">
+                            <span class="stat-number">87.3%</span>
+                            <span class="stat-label">Precisión</span>
+                        </div>
+                        <div class="stat-item" data-tooltip="Productos con tendencia de crecimiento en demanda">
+                            <span class="stat-number">156</span>
+                            <span class="stat-label">Tendencia ↗</span>
+                        </div>
+                        <div class="stat-item" data-tooltip="Productos con tendencia de decrecimiento en demanda">
+                            <span class="stat-number">89</span>
+                            <span class="stat-label">Tendencia ↘</span>
+                        </div>
+                        <div class="stat-item" data-tooltip="Productos con demanda estacional identificada">
+                            <span class="stat-number">234</span>
+                            <span class="stat-label">Estacionales</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Gráfica de Pronósticos vs Realidad -->
+                <div class="card chart-card">
+                    <h3><i class="fas fa-chart-line"></i> Pronósticos vs Demanda Real</h3>
+                    <div class="chart-container">
+                        <canvas id="forecastChart" data-tooltip="Comparación entre los pronósticos generados y la demanda real para validar la precisión del modelo"></canvas>
+                    </div>
+                </div>
+
+                <!-- Análisis de Estacionalidad -->
+                <div class="card chart-card">
+                    <h3><i class="fas fa-calendar-alt"></i> Análisis de Estacionalidad</h3>
+                    <div class="chart-container">
+                        <canvas id="seasonalityChart" data-tooltip="Patrones estacionales identificados en la demanda de productos a lo largo del año"></canvas>
+                    </div>
+                </div>
+
+                <!-- Top Productos con Mayor Demanda Pronosticada -->
+                <div class="card table-card">
+                    <h3><i class="fas fa-trophy"></i> Top Productos - Demanda Pronosticada (Próximos 30 días)</h3>
+                    <div class="table-container">
+                        <table id="forecastTable">
+                            <thead>
+                                <tr>
+                                    <th data-tooltip="Posición en el ranking de demanda">Rank</th>
+                                    <th data-tooltip="Nombre del producto">Producto</th>
+                                    <th data-tooltip="Demanda pronosticada para los próximos 30 días">Demanda Pronosticada</th>
+                                    <th data-tooltip="Tendencia de crecimiento o decrecimiento">Tendencia</th>
+                                    <th data-tooltip="Nivel de confianza del pronóstico">Confianza</th>
+                                    <th data-tooltip="Recomendación de acción">Recomendación</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>1</td>
+                                    <td>Laptop Dell XPS 13</td>
+                                    <td>45 unidades</td>
+                                    <td><span class="trend-up">↗ +12%</span></td>
+                                    <td><span class="confidence high">Alta (92%)</span></td>
+                                    <td><span class="recommendation">Aumentar Stock</span></td>
+                                </tr>
+                                <tr>
+                                    <td>2</td>
+                                    <td>Mouse Logitech MX3</td>
+                                    <td>38 unidades</td>
+                                    <td><span class="trend-up">↗ +8%</span></td>
+                                    <td><span class="confidence medium">Media (78%)</span></td>
+                                    <td><span class="recommendation">Mantener</span></td>
+                                </tr>
+                                <tr>
+                                    <td>3</td>
+                                    <td>Monitor 4K 27"</td>
+                                    <td>32 unidades</td>
+                                    <td><span class="trend-down">↘ -5%</span></td>
+                                    <td><span class="confidence high">Alta (89%)</span></td>
+                                    <td><span class="recommendation">Reducir Stock</span></td>
+                                </tr>
+                                <tr>
+                                    <td>4</td>
+                                    <td>Teclado Mecánico</td>
+                                    <td>28 unidades</td>
+                                    <td><span class="trend-stable">→ 0%</span></td>
+                                    <td><span class="confidence medium">Media (71%)</span></td>
+                                    <td><span class="recommendation">Monitorear</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Pestaña RF05: Sistema de Alertas y Notificaciones -->
+        <div id="rf05" class="tab-content">
+            <div class="tab-header">
+                <h2><i class="fas fa-bell"></i> Sistema de Alertas y Notificaciones</h2>
+                <p>Alertas automáticas para niveles críticos, fechas de caducidad, eventos relevantes y sugerencias de productos alternativos.</p>
+            </div>
+
+            <div class="dashboard-grid">
+                <!-- Resumen de Alertas -->
+                <div class="card summary-card">
+                    <h3><i class="fas fa-exclamation-triangle"></i> Resumen de Alertas</h3>
+                    <div class="summary-stats">
+                        <div class="stat-item critical" data-tooltip="Alertas que requieren acción inmediata">
+                            <span class="stat-number">8</span>
+                            <span class="stat-label">Críticas</span>
+                        </div>
+                        <div class="stat-item warning" data-tooltip="Alertas de advertencia que requieren atención">
+                            <span class="stat-number">15</span>
+                            <span class="stat-label">Advertencias</span>
+                        </div>
+                        <div class="stat-item info" data-tooltip="Notificaciones informativas">
+                            <span class="stat-number">23</span>
+                            <span class="stat-label">Informativas</span>
+                        </div>
+                        <div class="stat-item success" data-tooltip="Alertas resueltas en las últimas 24 horas">
+                            <span class="stat-number">12</span>
+                            <span class="stat-label">Resueltas</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Panel de Alertas Activas -->
+                <div class="card alerts-card">
+                    <h3><i class="fas fa-bell"></i> Alertas Activas</h3>
+                    <div class="alerts-container">
+                        <div class="alert-item critical" data-tooltip="Alerta crítica: Stock agotado - requiere acción inmediata">
+                            <div class="alert-icon">
+                                <i class="fas fa-exclamation-circle"></i>
+                            </div>
+                            <div class="alert-content">
+                                <h4>Stock Agotado</h4>
+                                <p>Teclado Mecánico - Producto P003</p>
+                                <span class="alert-time">Hace 5 minutos</span>
+                            </div>
+                            <div class="alert-actions">
+                                <button class="btn-action">Resolver</button>
+                            </div>
+                        </div>
+
+                        <div class="alert-item warning" data-tooltip="Alerta de advertencia: Stock bajo - considerar reposición">
+                            <div class="alert-icon">
+                                <i class="fas fa-exclamation-triangle"></i>
+                            </div>
+                            <div class="alert-content">
+                                <h4>Stock Bajo</h4>
+                                <p>Mouse Logitech MX3 - Solo 3 unidades restantes</p>
+                                <span class="alert-time">Hace 15 minutos</span>
+                            </div>
+                            <div class="alert-actions">
+                                <button class="btn-action">Revisar</button>
+                            </div>
+                        </div>
+
+                        <div class="alert-item info" data-tooltip="Notificación informativa: Producto alternativo disponible">
+                            <div class="alert-icon">
+                                <i class="fas fa-info-circle"></i>
+                            </div>
+                            <div class="alert-content">
+                                <h4>Producto Alternativo</h4>
+                                <p>Para Teclado Mecánico: Teclado Gaming RGB disponible</p>
+                                <span class="alert-time">Hace 1 hora</span>
+                            </div>
+                            <div class="alert-actions">
+                                <button class="btn-action">Ver Alternativa</button>
+                            </div>
+                        </div>
+
+                        <div class="alert-item warning" data-tooltip="Alerta de caducidad: Producto próximo a vencer">
+                            <div class="alert-icon">
+                                <i class="fas fa-clock"></i>
+                            </div>
+                            <div class="alert-content">
+                                <h4>Próximo a Vencer</h4>
+                                <p>Batería Laptop - Vence en 7 días</p>
+                                <span class="alert-time">Hace 2 horas</span>
+                            </div>
+                            <div class="alert-actions">
+                                <button class="btn-action">Programar</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Gráfica de Alertas por Tipo -->
+                <div class="card chart-card">
+                    <h3><i class="fas fa-chart-pie"></i> Distribución de Alertas por Tipo</h3>
+                    <div class="chart-container">
+                        <canvas id="alertsChart" data-tooltip="Distribución de alertas por categoría para identificar patrones y áreas de mejora"></canvas>
+                    </div>
+                </div>
+
+                <!-- Historial de Alertas -->
+                <div class="card table-card">
+                    <h3><i class="fas fa-history"></i> Historial de Alertas (Últimas 24 horas)</h3>
+                    <div class="table-container">
+                        <table id="alertsHistoryTable">
+                            <thead>
+                                <tr>
+                                    <th data-tooltip="Tipo de alerta generada">Tipo</th>
+                                    <th data-tooltip="Descripción de la alerta">Descripción</th>
+                                    <th data-tooltip="Producto o elemento relacionado">Elemento</th>
+                                    <th data-tooltip="Estado actual de la alerta">Estado</th>
+                                    <th data-tooltip="Momento en que se generó la alerta">Timestamp</th>
+                                    <th data-tooltip="Acciones disponibles">Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><span class="alert-type critical">Crítica</span></td>
+                                    <td>Stock agotado</td>
+                                    <td>Teclado Mecánico (P003)</td>
+                                    <td><span class="status-badge pending">Pendiente</span></td>
+                                    <td>14:30</td>
+                                    <td><button class="btn-small">Resolver</button></td>
+                                </tr>
+                                <tr>
+                                    <td><span class="alert-type warning">Advertencia</span></td>
+                                    <td>Stock bajo</td>
+                                    <td>Mouse Logitech MX3 (P002)</td>
+                                    <td><span class="status-badge pending">Pendiente</span></td>
+                                    <td>14:15</td>
+                                    <td><button class="btn-small">Revisar</button></td>
+                                </tr>
+                                <tr>
+                                    <td><span class="alert-type info">Informativa</span></td>
+                                    <td>Producto alternativo disponible</td>
+                                    <td>Teclado Gaming RGB</td>
+                                    <td><span class="status-badge resolved">Resuelta</span></td>
+                                    <td>13:30</td>
+                                    <td><button class="btn-small">Ver</button></td>
+                                </tr>
+                                <tr>
+                                    <td><span class="alert-type warning">Advertencia</span></td>
+                                    <td>Próximo a vencer</td>
+                                    <td>Batería Laptop</td>
+                                    <td><span class="status-badge pending">Pendiente</span></td>
+                                    <td>12:30</td>
+                                    <td><button class="btn-small">Programar</button></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
